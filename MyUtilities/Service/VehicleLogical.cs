@@ -1,0 +1,125 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using MyUtilities.Entity;
+using MyUtilities.EntityHelper;
+
+namespace MyUtilities.Service
+{
+    public class VehicleLogical : VehicleInterFace
+    {
+        List<Vehicles> list = new List<Vehicles>();
+
+        public VehicleLogical(){}
+
+        public Vehicles AddVehicle()
+        {
+            try
+            {
+                var vehicles = ScannerHelper.AddVehicleScanner();
+                list.Add(vehicles);
+                return vehicles;
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+
+            }
+
+        }
+        public void DisplayNewVehicle()
+        {
+            var newestVehicle = list.Last();
+            Console.WriteLine("Newest vehicle:");
+            Console.WriteLine(newestVehicle.ToString());
+        }
+
+
+        public void DeleteVehicle()
+        {
+            var delete = ScannerHelper.DeleteVehicleScanner();
+            var exit = VehicleById(delete.id);
+            if (exit != null) 
+            {
+                list.Remove(exit);
+                Console.WriteLine(MessageHelper.MessageScanner.deleteSuccess);
+            }
+            else
+            {
+                Console.WriteLine(MessageHelper.MessageScanner.deleteFaild);
+            }
+        }
+
+        public void DisplayVehicle()
+        {
+          foreach(var vehicle in list)
+            {
+                Console.WriteLine(vehicle.ToString());
+            }    
+        }
+
+        public void DisplayVehicleByPriceDes()
+        {
+            var sortedList = list.OrderByDescending(v => v.price).ToList();
+            foreach (var vehicle in sortedList)
+            {
+                Console.WriteLine(vehicle.ToString());
+            }    
+        }
+
+        public Vehicles SearchVehicleById()
+        {
+            var searchById = ScannerHelper.SearchVehicleByIdScanner();
+            foreach (var vehicle in list)
+            {
+                if (vehicle.id == searchById.id)
+                {
+                    Console.WriteLine(vehicle.ToString());
+                    return vehicle;
+                }
+            }
+            return null;
+        }
+
+        public Vehicles SearchVehicleByName()
+        {
+            var searchByName = ScannerHelper.SearchVehicleByNameScanner();
+            foreach (var vehicle in list)
+            {
+                if (vehicle.name == searchByName.name)
+                {
+                    Console.WriteLine(vehicle.ToString());
+                    return vehicle;
+                }
+            }
+            return null;
+
+        }
+
+        public Vehicles UpdateVehicle()
+        {
+            var update = ScannerHelper.UpdateVehicleScanner();
+            var exit = VehicleById(update.id);
+            if (exit != null)
+            {
+                exit.name = update.name;
+                exit.price = update.price;
+                exit.type = update.type;
+                exit.brand = update.brand;
+                exit.color = update.color;
+                exit.productYear = update.productYear;
+                Console.WriteLine("Vehicle updated successfully!");
+                return exit;
+            }
+            return null;
+        }
+
+        public Vehicles VehicleById(int id)
+        {
+            return list.FirstOrDefault(x => x.id == id);
+        }
+    }
+}

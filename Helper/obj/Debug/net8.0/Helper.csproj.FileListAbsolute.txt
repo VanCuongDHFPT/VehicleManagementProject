@@ -1,0 +1,4 @@
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\Helper\obj\Debug\net8.0\Helper.GeneratedMSBuildEditorConfig.editorconfig
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\Helper\obj\Debug\net8.0\Helper.AssemblyInfoInputs.cache
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\Helper\obj\Debug\net8.0\Helper.AssemblyInfo.cs
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\Helper\obj\Debug\net8.0\Helper.csproj.CoreCompileInputs.cache

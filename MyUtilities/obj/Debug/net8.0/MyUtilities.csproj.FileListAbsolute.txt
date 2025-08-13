@@ -1,0 +1,11 @@
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\MyUtilities.GeneratedMSBuildEditorConfig.editorconfig
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\MyUtilities.AssemblyInfoInputs.cache
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\MyUtilities.AssemblyInfo.cs
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\MyUtilities.csproj.CoreCompileInputs.cache
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\bin\Debug\net8.0\MyUtilities.deps.json
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\bin\Debug\net8.0\MyUtilities.dll
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\bin\Debug\net8.0\MyUtilities.pdb
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\MyUtilities.dll
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\refint\MyUtilities.dll
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\MyUtilities.pdb
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\ref\MyUtilities.dll
