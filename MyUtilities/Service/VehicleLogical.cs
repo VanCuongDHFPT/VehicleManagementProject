@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using MyUtilities.Entity;
 using MyUtilities.EntityHelper;
@@ -12,7 +14,7 @@ namespace MyUtilities.Service
     {
         List<Vehicles> list = new List<Vehicles>();
 
-        public VehicleLogical(){}
+        public VehicleLogical() { }
 
         public Vehicles AddVehicle()
         {
@@ -42,7 +44,7 @@ namespace MyUtilities.Service
         {
             var delete = ScannerHelper.DeleteVehicleScanner();
             var exit = VehicleById(delete.id);
-            if (exit != null) 
+            if (exit != null)
             {
                 list.Remove(exit);
                 Console.WriteLine(MessageHelper.MessageScanner.deleteSuccess);
@@ -55,10 +57,10 @@ namespace MyUtilities.Service
 
         public void DisplayVehicle()
         {
-          foreach(var vehicle in list)
+            foreach (var vehicle in list)
             {
                 Console.WriteLine(vehicle.ToString());
-            }    
+            }
         }
 
         public void DisplayVehicleByPriceDes()
@@ -67,7 +69,7 @@ namespace MyUtilities.Service
             foreach (var vehicle in sortedList)
             {
                 Console.WriteLine(vehicle.ToString());
-            }    
+            }
         }
 
         public Vehicles SearchVehicleById()
@@ -120,6 +122,56 @@ namespace MyUtilities.Service
         public Vehicles VehicleById(int id)
         {
             return list.FirstOrDefault(x => x.id == id);
+        }
+
+
+        public void SaveToFile(string filename)
+        {
+            try
+            {
+                // new JsonSerializerOptions { WriteIndented = true }) : format JSON cho đẹp, có xuống dòng và thụt lề, dễ đọc hơn.
+                // JsonSerializer.Serialize(list : chuyển đổi list vehicle thành json
+                string json = JsonSerializer.Serialize(list, new JsonSerializerOptions { WriteIndented = true });
+                File.WriteAllText(filename, json);
+                // lưu json xuồng fileName
+                Console.WriteLine($"Saved {list.Count} vehicles to {filename}");
+
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($" Error: {e.Message}");
+            }
+        }
+
+        public void LoadFromFile(string filename)
+        {
+            try
+            {
+                if (!File.Exists(filename))
+                {
+                    Console.WriteLine(MessageHelper.MessageScanner.fileNotFound);
+                    return;
+                }
+                string json = File.ReadAllText(filename);
+                //JsonSerializer.Deserialize<List<Vehicles>>(json) trả json thành 1 cái list
+                list = JsonSerializer.Deserialize<List<Vehicles>>(json) ?? new List<Vehicles>();
+                Console.WriteLine($"Loaded {list.Count} vehicles from {filename}");
+                ShowVehicles();
+
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($" Error: {e.Message}");
+            }
+
+        }
+
+        private void ShowVehicles()
+        {
+            foreach (var vehicle in list)
+            {
+                Console.WriteLine(vehicle.ToString());
+            }
         }
     }
 }

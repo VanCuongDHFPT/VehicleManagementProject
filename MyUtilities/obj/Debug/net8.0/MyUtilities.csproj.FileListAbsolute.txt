@@ -9,3 +9,4 @@ D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net
 D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\refint\MyUtilities.dll
 D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\MyUtilities.pdb
 D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\ref\MyUtilities.dll
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\MyUtilities\obj\Debug\net8.0\MyUtilities.sourcelink.json

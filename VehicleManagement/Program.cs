@@ -98,10 +98,10 @@ namespace VehicleManagement
                         }    
                         break;
                     case "6":
-
+                        _vehicleLogical.SaveToFile(MessageScanner.file);
                         break;
                     case "7":
-
+                        _vehicleLogical.LoadFromFile(MessageScanner.file);
                         break;
                     default:
                         running = false;

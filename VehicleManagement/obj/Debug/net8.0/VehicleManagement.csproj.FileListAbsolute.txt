@@ -16,3 +16,4 @@ D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\VehicleManagement\obj\Deb
 D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\VehicleManagement\obj\Debug\net8.0\VehicleManagement.pdb
 D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\VehicleManagement\obj\Debug\net8.0\VehicleManagement.genruntimeconfig.cache
 D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\VehicleManagement\obj\Debug\net8.0\ref\VehicleManagement.dll
+D:\Summer2025\PRN212\HomeWork\VehicleManagementProject\VehicleManagement\obj\Debug\net8.0\VehicleManagement.sourcelink.json

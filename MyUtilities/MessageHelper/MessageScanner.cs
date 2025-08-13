@@ -59,6 +59,16 @@ namespace MyUtilities.MessageHelper
         public const string newestVehicle = "Newest vehicle: ";
 
 
+        //file.date
+
+        public const string file = "Vehicle.dat";
+
+        public const string fileNotFound = "File not found.";
+
+
+        
+
+
 
 
 

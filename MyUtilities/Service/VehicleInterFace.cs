@@ -18,6 +18,7 @@ namespace MyUtilities.Service
         public void DisplayVehicle();
         public void DisplayVehicleByPriceDes();
         public void DisplayNewVehicle();
-
+        public void SaveToFile(string filename);
+        public void LoadFromFile(string filename);
     }
 }
