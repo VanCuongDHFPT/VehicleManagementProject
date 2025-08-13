@@ -33,7 +33,7 @@ namespace MyUtilities.Service
         public void DisplayNewVehicle()
         {
             var newestVehicle = list.Last();
-            Console.WriteLine("Newest vehicle:");
+            Console.WriteLine(MessageHelper.MessageScanner.newestVehicle);
             Console.WriteLine(newestVehicle.ToString());
         }
 
@@ -111,7 +111,7 @@ namespace MyUtilities.Service
                 exit.brand = update.brand;
                 exit.color = update.color;
                 exit.productYear = update.productYear;
-                Console.WriteLine("Vehicle updated successfully!");
+                Console.WriteLine(MessageHelper.MessageScanner.updateSuccessfull);
                 return exit;
             }
             return null;

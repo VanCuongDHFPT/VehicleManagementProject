@@ -53,6 +53,13 @@ namespace MyUtilities.MessageHelper
         public const string displayAll = "   5.1 Displaying all";
         public const string displayAllDesc = "   5.2 Displaying all (descending by price)";
 
+        //Update
+        public const string updateSuccessfull = "Vehicle updated successfully!";
+        //Newest vehicle
+        public const string newestVehicle = "Newest vehicle: ";
+
+
+
 
 
 
