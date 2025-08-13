@@ -55,18 +55,29 @@ namespace MyUtilities.MessageHelper
 
         //Update
         public const string updateSuccessfull = "Vehicle updated successfully!";
+
+        // add
+        public const string addSuccessfull = "Vehicle added successfully!";
+
         //Newest vehicle
         public const string newestVehicle = "Newest vehicle: ";
 
 
         //file.date
-
         public const string file = "Vehicle.dat";
-
         public const string fileNotFound = "File not found.";
 
+        //Check Validation
+        public const string id = "Invalid ID. Must be > 0";
+        public const string name = "Name cannot be empty";
+        public const string price = "Price must be positive";
+        public const string color = "Color cannot be empty";
+        public const string brand = "Brand cannot be empty";
+        public const string type = "Type cannot be empty";
+        public const string year = "Invalid Product Year";
 
-        
+        public const string vehicleId = "Vehicle ID already exists.";
+
 
 
 

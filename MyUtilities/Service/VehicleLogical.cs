@@ -21,9 +21,20 @@ namespace MyUtilities.Service
             try
             {
                 var vehicles = ScannerHelper.AddVehicleScanner();
-                list.Add(vehicles);
+                if (ValidationData.VehicleValidator.IsValid(vehicles))
+                {
+                    var exit = VehicleById(vehicles.id);
+                    if (exit == null)
+                    {
+                        list.Add(vehicles);
+                        Console.WriteLine(MessageHelper.MessageScanner.addSuccessfull);
+                    }
+                    else
+                    {
+                        Console.WriteLine(MessageHelper.MessageScanner.vehicleId);
+                    }                 
+                }
                 return vehicles;
-
             }
             catch (Exception ex)
             {
@@ -103,23 +114,33 @@ namespace MyUtilities.Service
 
         public Vehicles UpdateVehicle()
         {
-            var update = ScannerHelper.UpdateVehicleScanner();
-            var exit = VehicleById(update.id);
-            if (exit != null)
+            try
             {
-                exit.name = update.name;
-                exit.price = update.price;
-                exit.type = update.type;
-                exit.brand = update.brand;
-                exit.color = update.color;
-                exit.productYear = update.productYear;
-                Console.WriteLine(MessageHelper.MessageScanner.updateSuccessfull);
-                return exit;
+                var update = ScannerHelper.UpdateVehicleScanner();
+                if (ValidationData.VehicleValidator.IsValid(update))
+                {
+                    var exit = VehicleById(update.id);
+                    if (exit != null)
+                    {
+                        exit.name = update.name;
+                        exit.price = update.price;
+                        exit.type = update.type;
+                        exit.brand = update.brand;
+                        exit.color = update.color;
+                        exit.productYear = update.productYear;
+                        Console.WriteLine(MessageHelper.MessageScanner.updateSuccessfull);
+                        return exit;
+                    }
+                }
+                return null;
             }
-            return null;
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
         }
 
-        public Vehicles VehicleById(int id)
+        public  Vehicles VehicleById(int id)
         {
             return list.FirstOrDefault(x => x.id == id);
         }
@@ -166,7 +187,7 @@ namespace MyUtilities.Service
 
         }
 
-        private void ShowVehicles()
+        private  void ShowVehicles()
         {
             foreach (var vehicle in list)
             {

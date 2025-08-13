@@ -10,7 +10,7 @@ namespace MyUtilities.Service
     public interface VehicleInterFace
     {
         public Vehicles AddVehicle();
-        public Vehicles VehicleById(int id);
+        public  Vehicles VehicleById(int id);
         public Vehicles UpdateVehicle();
         public void DeleteVehicle();
         public Vehicles SearchVehicleById();
